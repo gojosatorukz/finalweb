@@ -1,0 +1,457 @@
+/* =========================
+   THEME SYSTEM (project-wide)
+   ========================= */
+
+/* Light defaults */
+:root{
+  --brand-primary: #0d6efd;
+
+  --bg:        #ffffff;
+  --text:      #212529;
+  --surface:   #f8f9fa;   /* карточки/панели */
+  --muted:     #6c757d;
+  --border:    #e5e7eb;
+
+  --star-idle:   #cbd5e1;
+  --star-active: #f59e0b;
+
+  --search-accent: #007bff;
+}
+
+/* Dark overrides (только переменные) */
+.theme-dark{
+  --bg:        #0b1220;   /* фоновый */
+  --text:      #e5ecff;   /* основной текст */
+  --surface:   #0f172a;   /* карточки/панели */
+  --muted:     #a8b3cf;
+  --border:    #1f2a44;
+
+  --star-idle:   #475569;
+  --star-active: #f59e0b;
+
+  --search-accent: #7aa2ff;
+}
+
+/* Base application of vars */
+html, body{
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Не трогаем bg-dark у Navbar/Footer в светлой теме.
+   В тёмной — чуть подкрашиваем, но не ломаем контраст Bootstrap */
+.theme-dark .navbar.bg-dark { background-color: #0b1220 !important; }
+.theme-dark footer.bg-dark,
+.theme-dark footer:not([class*="bg-"]) { background-color: #0b1220 !important; color: var(--text) !important; }
+
+/* Ссылки: лёгкий акцент и в тёмной теме */
+a { color: var(--brand-primary); }
+a:hover { opacity: .9; }
+.theme-dark a { color: var(--search-accent); }
+
+/* Общие элементы интерфейса на surface */
+.card, .list-group-item, .modal-content, .offcanvas, .dropdown-menu,
+.copy-box{
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Тёмная тема для "светлых" Bootstrap-элементов */
+.theme-dark .bg-light,
+.theme-dark .list-group,
+.theme-dark .list-group-item,
+.theme-dark .dropdown-menu,
+.theme-dark .modal-content,
+.theme-dark .offcanvas {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+/* Границы таблиц/листов */
+.table, .table * { border-color: var(--border) !important; }
+
+/* Заголовки/параграфы (адаптивная типографика) */
+@media (max-width: 768px) {
+  h1, h2, h3 { font-size: 1.25rem; }
+  p { font-size: 0.95rem; }
+}
+@media (min-width: 769px) and (max-width: 1200px) {
+  h1, h2, h3 { font-size: 1.5rem; }
+  p { font-size: 1rem; }
+}
+@media (min-width: 1201px) {
+  h1, h2, h3 { font-size: 1.75rem; }
+  p { font-size: 1.05rem; }
+}
+
+/* =========================
+   HERO / IMAGE
+   ========================= */
+.hero-section { margin-top: 20px; }
+.hero-section img{
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+.hero-section img.tilt{ transform: rotate(-2deg) scale(1.02); }
+
+/* =========================
+   RATING
+   ========================= */
+.rating .star{
+  display:inline-block;
+  cursor:pointer;
+  font-size:1.1rem;
+  color: var(--star-idle);
+  user-select:none;
+  transition: transform .15s ease, color .15s ease, text-shadow .15s ease;
+}
+.rating .star.active{
+  color: var(--star-active);
+  text-shadow: 0 0 4px rgba(245,158,11,.35);
+}
+.rating .star.pulse{ transform: scale(1.25); }
+
+/* =========================
+   SEARCH + AUTOCOMPLETE
+   ========================= */
+#liveSearch{
+  border: 2px solid color-mix(in srgb, var(--search-accent) 12%, transparent);
+  transition: .3s;
+}
+#liveSearch:focus{
+  border-color: var(--search-accent);
+  box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--search-accent) 25%, transparent);
+}
+
+#suggestions{
+  z-index: 2000;
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+#suggestions .suggestion-item{ transition: all .2s ease; }
+#suggestions .suggestion-item:hover{
+  background-color: var(--search-accent);
+  color: #fff;
+  transform: translateX(3px);
+}
+
+/* Подсветка совпадений */
+.highlight{
+  background-color: #ffeb3b;
+  color:#000;
+  font-weight:600;
+  padding:0 2px;
+  border-radius:3px;
+  transition: background-color .3s;
+}
+
+/* =========================
+   SCROLL PROGRESS
+   ========================= */
+#scrollProgress{
+  position:fixed; top:0; left:0;
+  height:6px; width:0%;
+  background: linear-gradient(90deg,#00b4d8,#0077b6,#90e0ef);
+  z-index:3000;
+  box-shadow:0 0 10px rgba(0,183,255,.7);
+  transition: width .15s linear;
+}
+
+/* =========================
+   COUNTERS
+   ========================= */
+section.container.text-center.my-5.py-5.border-top{
+  background-color: var(--surface);
+}
+.counter{
+  color: var(--text);
+  font-weight:700;
+  letter-spacing:.5px;
+  transition: color .3s;
+}
+.counter:hover{ color: var(--brand-primary); }
+.text-muted{ color: var(--muted) !important; }
+
+/* =========================
+   FORMS + BUTTONS + ALERTS
+   ========================= */
+form input, form textarea, form select{
+  background-color: var(--bg);
+  color: var(--text);
+  border-color: var(--border);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+form input:focus, form textarea:focus, form select:focus{
+  background-color: color-mix(in srgb, var(--surface) 60%, var(--bg));
+}
+
+#submitBtn{
+  font-weight:500;
+  transition: all .3s ease;
+}
+#submitBtn:disabled{
+  opacity:.7;
+  cursor:not-allowed;
+}
+
+/* Твои зеленые алерты (демо) */
+.alert{
+  font-size:.95rem;
+  border:none;
+  border-radius:.4rem;
+  background:#198754;
+  color:#fff;
+}
+
+/* =========================
+   FULLSCREEN TOAST
+   ========================= */
+.toast-overlay{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.6);
+  display:flex; justify-content:center; align-items:center;
+  z-index:4000; opacity:0; transition: opacity .3s ease;
+}
+.toast-box{
+  background: linear-gradient(135deg, #0d6efd, #004cff);
+  color:#fff;
+  border-radius:16px;
+  max-width:600px; width:80%;
+  transform: translateY(20px);
+  transition: transform .3s ease, opacity .3s ease;
+  opacity:0;
+}
+.toast-overlay.active{ opacity:1; }
+.toast-overlay.active .toast-box{
+  transform: translateY(0);
+  opacity:1;
+}
+
+/* =========================
+   COPY BOX
+   ========================= */
+.copy-box{
+  background-color: var(--surface);
+  font-size:1rem;
+  transition: all .3s ease;
+}
+.copy-box:hover{ background-color: color-mix(in srgb, var(--surface) 80%, #eef2f8); }
+#copyBtn{ transition: all .3s ease; }
+#copyBtn:hover{ transform: scale(1.05); }
+
+/* =========================
+   LAZY IMAGES
+   ========================= */
+.lazy-img{ opacity:0; transition: opacity .6s ease; }
+.lazy-img[src]{ opacity:1; }
+
+/* Маленькая микро-анимация для кнопки темы */
+#themeToggle.pulse{ transform: scale(1.2); transition: transform .15s ease; }
+
+
+/* ===== Bootstrap variables override in dark theme ===== */
+.theme-dark{
+  /* базовые */
+  --bs-body-bg:               var(--bg);
+  --bs-body-color:            var(--text);
+  --bs-border-color:          var(--border);
+  --bs-secondary-color:       var(--muted);
+
+  /* card / list-group */
+  --bs-card-bg:               var(--surface);
+  --bs-card-color:            var(--text);
+  --bs-card-border-color:     var(--border);
+
+  --bs-list-group-bg:         var(--surface);
+  --bs-list-group-color:      var(--text);
+  --bs-list-group-border-color: var(--border);
+
+  /* dropdown / modal */
+  --bs-dropdown-bg:           var(--surface);
+  --bs-dropdown-link-color:   var(--text);
+  --bs-modal-bg:              var(--surface);
+
+  /* forms */
+  --bs-form-control-bg:         var(--surface);
+  --bs-form-control-color:      var(--text);
+  --bs-form-control-border-color: var(--border);
+}
+
+/* Жёсткие классы Bootstrap, которые ломают наследование */
+.theme-dark .bg-white,
+.theme-dark .bg-light{
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+.theme-dark .text-dark { color: var(--text) !important; }
+
+/* На всякий случай — конкретные элементы форм */
+.theme-dark .form-control,
+.theme-dark .form-select,
+.theme-dark textarea{
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+.theme-dark .form-control::placeholder,
+.theme-dark textarea::placeholder{
+  color: var(--muted) !important;
+}
+
+/* Списки отзывов/фильтры (если они на list-group/item) */
+.theme-dark .list-group-item{
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+
+.modal img {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.modal.show img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+#carModalDesc {
+  line-height: 1.6;
+  font-size: 1rem;
+  transition: opacity 0.3s ease;
+}
+
+/* --- Поправка изображения в модалке --- */
+.modal-img-wrapper {
+  background-color: #0b0f14;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: 260px;
+}
+
+#carModalImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 🔥 ключевой момент */
+  transition: transform 0.4s ease;
+}
+
+#carModalImg:hover {
+  transform: scale(1.05);
+}
+
+.modal-content {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#carModalDesc {
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  #carModalImg {
+    height: 250px;
+  }
+}
+
+/* =========================
+   STYLING: CAR CARDS (cars.html)
+   ========================= */
+
+.car-card {
+  background-color: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+
+.car-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+  transition: transform 0.4s ease;
+}
+
+.car-card:hover img {
+  transform: scale(1.03);
+}
+
+.car-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  border-color: color-mix(in srgb, var(--search-accent) 50%, var(--border));
+}
+
+.car-card .p-3 {
+  padding: 1rem 1.25rem;
+}
+
+.car-card h5 {
+  font-weight: 600;
+  margin-bottom: .4rem;
+  color: var(--text);
+}
+
+.car-card p.text-muted {
+  color: var(--muted) !important;
+  font-size: 0.95rem;
+  margin-bottom: .6rem;
+}
+
+.car-card .badge {
+  font-size: 0.9rem;
+  padding: 0.45em 0.7em;
+  border-radius: 0.5rem;
+}
+
+
+
+#weatherBox {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  max-width: 420px;
+  margin: auto;
+  transition: background-color .3s, color .3s;
+}
+.theme-dark #weatherBox {
+  background-color: var(--surface);
+}
+#weatherIcon {
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.3));
+}
+
+
+#weatherBox {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  max-width: 400px;
+  margin: 30px auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: background-color .3s, color .3s;
+}
+#weatherInfo {
+  line-height: 1.4;
+}
+#weatherBox .fs-2 {
+  color: var(--brand-primary);
+}
