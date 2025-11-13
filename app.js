@@ -834,7 +834,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.removeItem('currentUser');
       alert('⏱ Сессия истекла. Авторизуйтесь снова.');
       location.reload();
-    }, 120000); // 120000 мс = 2 минуты
+    }, 1200); // 120000 мс = 2 минуты
   };
 
   ['click', 'mousemove', 'keydown', 'scroll'].forEach(evt =>
